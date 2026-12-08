@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng Dẫn &amp; Phân Tích OOP Chi Tiết — Quản Lý Thư Viện Sách (Java)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f8;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-soft: #e6f0fa;
+      --border: #cbd5e1;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f4c81, #1d6fb8);
+      color: #ffffff;
+      padding: 36px 24px;
+      border-bottom: 4px solid #0a355c;
+    }
+
+    header .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 1rem;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 28px auto 56px auto;
+      padding: 0 20px;
+    }
+
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 26px;
+    }
+
+    nav.toc strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    nav.toc ul {
+      margin: 0;
+      padding-left: 20px;
+      columns: 2;
+    }
+
+    nav.toc li {
+      margin-bottom: 6px;
+    }
+
+    nav.toc a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav.toc a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 14px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-soft);
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+
+    h3 {
+      margin: 18px 0 8px 0;
+      color: #0f172a;
+      font-size: 1.1rem;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 16px 18px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin: 12px 0;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafbfd;
+    }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      border-left: 4px solid;
+    }
+
+    .callout.tip {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .callout.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .callout.info {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin: 8px 0 14px 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding-bottom: 32px;
+    }
+
+    @media (max-width: 720px) {
+      nav.toc ul {
+        columns: 1;
+      }
+      section {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Hướng Dẫn &amp; Phân Tích OOP Chi Tiết — Quản Lý Thư Viện Sách</h1>
+      <p>Tổng quan 7 class, đóng gói, kế thừa, đa hình, từ khóa abstract, interface, menu 0–10, bẫy lỗi try-catch và cách chạy trên CMD</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="toc">
+      <strong>Mục lục nhanh</strong>
+      <ul>
+        <li><a href="#tong-quan-oop">1. Tổng số class &amp; 4 trụ cột OOP / abstract / interface</a></li>
+        <li><a href="#cau-truc">2. Cấu trúc thư mục &amp; package</a></li>
+        <li><a href="#cach-chay">3. Cách biên dịch &amp; chạy chương trình</a></li>
+        <li><a href="#giai-thich-oop">4. Chi tiết từng file / class</a></li>
+        <li><a href="#cong-thuc-phi">5. Công thức tính phí mượn &amp; phí phạt</a></li>
+        <li><a href="#menu-chuc-nang">6. Hướng dẫn sử dụng menu theo số (0–10)</a></li>
+        <li><a href="#bay-loi">7. Cơ chế bẫy lỗi &amp; try-catch</a></li>
+        <li><a href="#loi-thuong-gap">8. Các lỗi biên dịch thường gặp</a></li>
+      </ul>
+    </nav>
+
+    <section id="tong-quan-oop">
+      <h2>1. Tổng số class &amp; 4 trụ cột OOP / abstract / interface</h2>
+      <p>Dự án gồm <strong>tổng cộng 7 class</strong> (tương ứng 7 file <code>.java</code> trong cùng <code>package QuanLyThuVien;</code>): <code>BookType</code>, <code>TinhPhiMuon</code>, <code>Book</code>, <code>DomesticBook</code>, <code>ForeignBook</code>, <code>LibraryManager</code> và <code>Main</code>.</p>
+
+      <ul>
+        <li><strong>Đóng gói (Encapsulation) ở đâu?</strong>
+          <ul>
+            <li>Các thuộc tính dữ liệu của <code>Book</code> (<code>maSach</code>, <code>tenSach</code>, <code>tacGia</code>, <code>ngayMuon</code>, <code>soLuongMuon</code>, <code>donGia</code>, <code>soNgayTre</code>, <code>tinhPhiMuonHelper</code>), <code>BookType</code> (<code>tenLoai</code>, <code>tienPhatMoiNgay</code>), <code>DomesticBook</code> (<code>hanMuonNgay</code>), <code>ForeignBook</code> (<code>quocGia</code>) và <code>LibraryManager</code> (<code>danhSach</code>) đều khai báo <code>private</code>.</li>
+            <li>Truy cập ra bên ngoài thông qua các phương thức <code>public</code> getter (như <code>getMaSach()</code>, <code>getSoLuongMuon()</code>, <code>getBookType()</code>, <code>getDanhSach()</code>...) và kiểm tra ràng buộc hợp lệ ngay trong constructor/phương thức.</li>
+          </ul>
+        </li>
+        <li><strong>Kế thừa (Inheritance) ở đâu?</strong>
+          <ul>
+            <li><code>DomesticBook extends Book</code>: kế thừa toàn bộ thuộc tính chung và phương thức của <code>Book</code>, đồng thời thêm <code>hanMuonNgay</code>.</li>
+            <li><code>ForeignBook extends Book</code>: kế thừa toàn bộ thuộc tính chung và phương thức của <code>Book</code>, đồng thời thêm <code>quocGia</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Đa hình (Polymorphism) ở đâu?</strong>
+          <ul>
+            <li><code>LibraryManager</code> lưu chung các đối tượng con trong danh sách kiểu lớp cha: <code>List&lt;Book&gt; danhSach</code>.</li>
+            <li>Khi gọi <code>b.tinhPhiMuon()</code>, <code>b.getBookType()</code> hoặc <code>b.toString()</code> trên biến kiểu <code>Book</code>, Java tự động chọn đúng cài đặt của <code>DomesticBook</code> hoặc <code>ForeignBook</code> tại thời điểm chạy (runtime polymorphism) nhờ ghi đè bằng <code>@Override</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Từ khóa <code>abstract</code> ở đâu?</strong>
+          <ul>
+            <li>Class <code>Book</code> được khai báo <code>public abstract class Book</code> vì <code>Book</code> là khái niệm phiếu mượn sách chung, không khởi tạo trực tiếp <code>new Book(...)</code>.</li>
+            <li>Bên trong <code>Book</code> có hai phương thức trừu tượng: <code>public abstract BookType getBookType();</code> và <code>public abstract double tinhPhiMuon();</code> để buộc mọi lớp con cụ thể phải tự định nghĩa.</li>
+          </ul>
+        </li>
+        <li><strong>Có <code>interface</code> không?</strong>
+          <ul>
+            <li><strong>Hiện tại dự án KHÔNG dùng <code>interface</code></strong> — thiết kế hiện tại dùng <code>abstract class Book</code> kết hợp class độc lập <code>TinhPhiMuon</code> và <code>BookType</code>.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="callout info">
+        <strong>Gợi ý nếu muốn thêm <code>interface</code> khi mở rộng:</strong> Nếu đề bài hoặc giảng viên yêu cầu thêm <code>interface</code>, bạn có thể tạo ví dụ <code>interface IPhiMuon</code> với phương thức <code>double tinhPhiMuon();</code> để <code>Book</code> triển khai (<code>implements IPhiMuon</code>), hoặc tạo <code>interface IChienLuocTinhPhi</code> cho <code>TinhPhiMuon</code>.
+      </div>
+    </section>
+
+    <section id="cau-truc">
+      <h2>2. Cấu trúc thư mục &amp; package</h2>
+      <p>Tất cả các file nguồn đều nằm trong thư mục <code>QuanLyThuVien</code> và khai báo dòng đầu tiên là <code>package QuanLyThuVien;</code>:</p>
+      <pre><code>D:\
+└── QuanLyThuVien\
+    ├── BookType.java          # Class 1: Thông tin loại sách và mức phạt trễ hạn mỗi ngày
+    ├── TinhPhiMuon.java       # Class 2: Tách riêng logic tính phí mượn &amp; phí phạt
+    ├── Book.java              # Class 3 (abstract): Lớp cha trừu tượng (đóng gói + đa hình)
+    ├── DomesticBook.java      # Class 4 (extends Book): Sách trong nước (phạt 2000 VNĐ/ngày/cuốn)
+    ├── ForeignBook.java       # Class 5 (extends Book): Sách nước ngoài (phạt 5000 VNĐ/ngày/cuốn)
+    ├── LibraryManager.java    # Class 6: Quản lý danh sách List&lt;Book&gt;, getDanhSach() &amp; các nghiệp vụ
+    └── Main.java              # Class 7: Giao diện console menu số 0–10, xem danh sách &amp; try-catch</code></pre>
+    </section>
+
+    <section id="cach-chay">
+      <h2>3. Cách biên dịch &amp; chạy chương trình</h2>
+      <p>Vì các class thuộc <code>package QuanLyThuVien</code>, bạn cần biên dịch từ thư mục cha chứa thư mục <code>QuanLyThuVien</code> (ví dụ <code>D:\</code>):</p>
+
+      <h3>Cách 1: Đứng ở thư mục cha <code>D:\</code> (Khuyên dùng)</h3>
+      <pre><code>cd /d D:\
+javac QuanLyThuVien\*.java
+java QuanLyThuVien.Main</code></pre>
+
+      <h3>Cách 2: Đang đứng sẵn trong <code>D:\QuanLyThuVien</code></h3>
+      <pre><code>javac -cp .. *.java
+java -cp .. QuanLyThuVien.Main</code></pre>
+
+      <h3>Cách 3: Gom file <code>.class</code> vào thư mục <code>bin</code> riêng</h3>
+      <pre><code>cd /d D:\
+javac -d bin QuanLyThuVien\*.java
+java -cp bin QuanLyThuVien.Main</code></pre>
+
+      <div class="callout tip">
+        <strong>Mẹo nhanh:</strong> Nếu máy bạn dùng JDK cũ hơn JDK 14 và gặp lỗi ở cú pháp <code>case 1 -&gt; ...</code> trong <code>Main.java</code>, hãy chuyển sang dạng <code>case 1: chucNang1NhapSach(sc, manager); break;</code>.
+      </div>
+    </section>
+
+    <section id="giai-thich-oop">
+      <h2>4. Chi tiết từng file / class</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>File / Class</th>
+            <th>Vai trò</th>
+            <th>Điểm thiết kế nổi bật</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>BookType.java</code></td>
+            <td>Đại diện loại sách</td>
+            <td>Đóng gói <code>tenLoai</code> và <code>tienPhatMoiNgay</code> (<code>private</code> + getter); kiểm tra tên không rỗng và mức phạt không âm trong constructor.</td>
+          </tr>
+          <tr>
+            <td><code>TinhPhiMuon.java</code></td>
+            <td>Bộ tính phí riêng biệt</td>
+            <td>Tách riêng nghiệp vụ tính phí khỏi lớp dữ liệu. Nhận <code>Book</code>, lấy số lượng, đơn giá, số ngày trễ và mức phạt từ <code>BookType</code>.</td>
+          </tr>
+          <tr>
+            <td><code>Book.java</code></td>
+            <td>Lớp cha (<code>abstract</code>)</td>
+            <td>Đóng gói thuộc tính chung bằng <code>private</code> + getter; có phương thức trừu tượng <code>getBookType()</code> và <code>tinhPhiMuon()</code> làm điểm tựa cho tính đa hình.</td>
+          </tr>
+          <tr>
+            <td><code>DomesticBook.java</code></td>
+            <td>Lớp con (kế thừa <code>Book</code>)</td>
+            <td>Dùng <code>extends Book</code>, thêm <code>hanMuonNgay</code>, gắn <code>BookType</code> mức phạt <code>2000.0</code> VNĐ/ngày/cuốn và <code>@Override</code> phương thức của lớp cha.</td>
+          </tr>
+          <tr>
+            <td><code>ForeignBook.java</code></td>
+            <td>Lớp con (kế thừa <code>Book</code>)</td>
+            <td>Dùng <code>extends Book</code>, thêm <code>quocGia</code>, gắn <code>BookType</code> mức phạt <code>5000.0</code> VNĐ/ngày/cuốn và <code>@Override</code> phương thức của lớp cha.</td>
+          </tr>
+          <tr>
+            <td><code>LibraryManager.java</code></td>
+            <td>Lớp quản lý nghiệp vụ</td>
+            <td>Lưu <code>List&lt;Book&gt;</code> (đa hình), cung cấp <code>getDanhSach()</code>, tìm theo tên tác giả, tính tổng số lượng theo loại, tìm hợp đồng phí cao nhất và tính trung bình phí sách nước ngoài.</td>
+          </tr>
+          <tr>
+            <td><code>Main.java</code></td>
+            <td>Điểm vào chương trình</td>
+            <td>Hiển thị menu số (0–10), xem toàn bộ danh sách, xem theo từng loại sách, xem tổng quan phí &amp; số lượng, nhập liệu an toàn và bẫy lỗi <code>try-catch</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="cong-thuc-phi">
+      <h2>5. Công thức tính phí mượn &amp; phí phạt</h2>
+      <ul>
+        <li><strong>Phí cơ bản:</strong> <code>soLuongMuon * donGia</code></li>
+        <li><strong>Sách trong nước (trễ <code>soNgayTre &gt; 0</code>):</strong> cộng thêm <code>soNgayTre * 2000 * soLuongMuon</code> (VNĐ).</li>
+        <li><strong>Sách nước ngoài (trễ <code>soNgayTre &gt; 0</code>):</strong> cộng thêm <code>soNgayTre * 5000 * soLuongMuon</code> (VNĐ).</li>
+      </ul>
+      <div class="callout warn">
+        <strong>Lưu ý đối chiếu đề bài:</strong> Trong <code>TinhPhiMuon.java</code>, phí mượn được tính gồm <code>soLuong * donGia</code> cộng thêm tiền phạt nếu trả trễ. Nếu giảng viên quy định sách nước ngoài chỉ tính riêng tiền phạt khi trễ hạn, bạn chỉ cần sửa phương thức <code>tinhPhi(Book book)</code> trong <code>TinhPhiMuon.java</code> cho khớp yêu cầu chấm điểm.
+      </div>
+    </section>
+
+    <section id="menu-chuc-nang">
+      <h2>6. Hướng dẫn sử dụng menu theo số (0–10)</h2>
+      <p>Khi chạy <code>Main</code>, chương trình hiển thị menu và bạn nhập số tương ứng với chức năng cần dùng:</p>
+      <ol>
+        <li><strong>Phím 1 — Nhập phiếu mượn sách:</strong> Chọn loại sách (<code>1</code>: Trong nước, <code>2</code>: Nước ngoài), nhập mã, tên sách, tác giả, ngày mượn, số lượng, đơn giá, số ngày trễ và thuộc tính riêng (<code>hanMuonNgay</code> hoặc <code>quocGia</code>).</li>
+        <li><strong>Phím 2 — Tìm kiếm theo tên tác giả:</strong> Nhập từ khóa tên tác giả (không phân biệt chữ hoa/thường, hỗ trợ tìm gần đúng theo chuỗi con).</li>
+        <li><strong>Phím 3 — Tính tổng số lượng sách mượn theo từng loại:</strong> Cộng dồn <code>soLuongMuon</code> riêng cho <code>DomesticBook</code> và <code>ForeignBook</code>.</li>
+        <li><strong>Phím 4 — Tìm hợp đồng có phí mượn cao nhất:</strong> Duyệt danh sách qua phương thức đa hình <code>tinhPhiMuon()</code> và trả về phiếu có phí lớn nhất.</li>
+        <li><strong>Phím 5 — Tính trung bình phí mượn sách nước ngoài:</strong> Tính tổng phí các phiếu <code>ForeignBook</code> chia cho số lượng phiếu sách nước ngoài.</li>
+        <li><strong>Phím 6 — Nạp dữ liệu mẫu:</strong> Thêm nhanh 4 phiếu mẫu (2 sách trong nước, 2 sách nước ngoài) để kiểm thử nhanh các chức năng.</li>
+        <li><strong>Phím 7 — Xem tất cả phiếu mượn:</strong> In toàn bộ phiếu mượn hiện có trong danh sách.</li>
+        <li><strong>Phím 8 — Xem danh sách sách trong nước:</strong> Lọc và hiển thị riêng các phiếu thuộc loại <code>DomesticBook</code>.</li>
+        <li><strong>Phím 9 — Xem danh sách sách nước ngoài:</strong> Lọc và hiển thị riêng các phiếu thuộc loại <code>ForeignBook</code>.</li>
+        <li><strong>Phím 10 — Xem tổng quan phí &amp; số lượng:</strong> Hiển thị phí từng phiếu, tổng số lượng theo từng loại sách và tổng phí toàn bộ danh sách.</li>
+        <li><strong>Phím 0 — Thoát:</strong> Kết thúc vòng lặp và đóng <code>Scanner</code> an toàn.</li>
+      </ol>
+    </section>
+
+    <section id="bay-loi">
+      <h2>7. Cơ chế bẫy lỗi &amp; try-catch</h2>
+      <ul>
+        <li><strong>Kiểm tra dữ liệu trong constructor:</strong> Ném <code>IllegalArgumentException</code> nếu chuỗi rỗng/null, số lượng hoặc hạn mượn không lớn hơn 0, đơn giá hoặc số ngày trễ bị âm.</li>
+        <li><strong>Kiểm tra trạng thái nghiệp vụ:</strong> Ném <code>IllegalStateException</code> khi tìm hợp đồng phí cao nhất trên danh sách rỗng hoặc tính trung bình phí sách nước ngoài khi không có phiếu sách nước ngoài nào.</li>
+        <li><strong>Bắt lỗi nhập liệu trong <code>Main</code>:</strong> Dùng <code>try-catch</code> để bắt <code>NumberFormatException</code>, <code>IllegalArgumentException</code> và <code>IllegalStateException</code>, in thông báo lỗi rõ ràng và cho phép người dùng thao tác tiếp.</li>
+      </ul>
+    </section>
+
+    <section id="loi-thuong-gap">
+      <h2>8. Các lỗi biên dịch thường gặp</h2>
+      <ul>
+        <li><code>reached end of file while parsing</code>: Thiếu dấu ngoặc nhọn đóng <code>}</code>, thiếu dấu ngoặc đơn hoặc chưa đóng chuỗi/comment trước cuối file.</li>
+        <li><code>cannot find symbol: method getDanhSach()</code>: Chưa thêm phương thức <code>getDanhSach()</code> vào <code>LibraryManager.java</code> hoặc chưa lưu file trước khi biên dịch.</li>
+        <li><code>cannot find symbol</code> khi gõ <code>javac Main.java</code> bên trong thư mục gói: Do thiếu ngữ cảnh package cha. Hãy biên dịch từ thư mục cha (ví dụ <code>D:\</code>) bằng <code>javac QuanLyThuVien\*.java</code> hoặc dùng <code>-cp ..</code>.</li>
+        <li><code>Error: Could not find or load main class Main</code>: Khi có <code>package QuanLyThuVien;</code>, tên lớp đầy đủ là <code>QuanLyThuVien.Main</code> và phải chạy từ thư mục cha chứa thư mục <code>QuanLyThuVien</code>.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    Tài liệu hướng dẫn &amp; phân tích OOP chi tiết — Quản Lý Thư Viện Sách (Java)
+  </footer>
+</body>
+</html>
